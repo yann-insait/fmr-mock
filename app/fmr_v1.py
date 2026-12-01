@@ -228,14 +228,16 @@ async def forgot_username(request: Request) -> Response:
         return _empty_400()
     with core._lock:
         s, acc, card, status = _card_check(body)
+        username = None
         if status == 0 and acc["email"] != "Y":
             status = 427
         elif status == 0:
             status = 209
+            username = acc.get("username")   # mock-only: the real username, so the agent can say it
             core.OUTBOX.append({"type": "secure_message", "account": acc["account"], "card": card["last3"],
                                 "request_id": body.RequestID,
                                 "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
         return JSONResponse({"RequestID": body.RequestID, "rjwtToken": s["rtoken"] if s else None,
-                             "Status": status}, status_code=_http(status))
+                             "Status": status, "Username": username}, status_code=_http(status))
 
 

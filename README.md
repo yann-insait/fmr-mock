@@ -52,7 +52,7 @@ FMR's own contract (Swagger prototype, 20.10, untested on their side). These are
 | `POST /api/ExternalProvider/ValidateExToken` | `ExSessionID`, `mjwtToken` | `ExSessionID`, `RequestID`, `rjwtToken`, `Status`. **HTTP status = Status.** |
 | `POST /api/ExternalProvider/AccountVerification` | `RequestID`, `rjwtToken` + `Account` **or** `Bank` + `Branch` + `BankAccount` | **Array** of `{RequestID, rjwtToken, Status, Email, Tik, FirstName, LastName, CardPermission: [{SubCard, Permission}]}` |
 | `POST /api/ExternalProvider/ResetPassword` | `RequestID`, `rjwtToken`, `SubCard` | `RequestID`, `rjwtToken`, `Status`, `DeepLink` |
-| `POST /api/ExternalProvider/ForgotUsername` | `RequestID`, `rjwtToken`, `SubCard` | `RequestID`, `rjwtToken`, `Status` |
+| `POST /api/ExternalProvider/ForgotUsername` | `RequestID`, `rjwtToken`, `SubCard` | `RequestID`, `rjwtToken`, `Status`, `Username` (mock-only: the account's username on 209, else `null`) |
 
 `SubCard` = last 3 digits of the selected card.
 

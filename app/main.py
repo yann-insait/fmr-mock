@@ -4,7 +4,7 @@ FMR endpoints follow FMR's Swagger v1 (/api/ExternalProvider/*, see app/fmr_v1.p
     POST ValidateExToken      ExSessionID + mjwtToken                -> RequestID, rjwtToken
     POST AccountVerification  RequestID + rjwtToken + Account | bank -> array with cards, Email, Tik, name
     POST ResetPassword        RequestID + rjwtToken + SubCard        -> 210 (deep link) | 436 (card inactive)
-    POST ForgotUsername       RequestID + rjwtToken + SubCard        -> 209 (secure message) | 427 (no email)
+    POST ForgotUsername       RequestID + rjwtToken + SubCard        -> 209 (secure message, + Username) | 427 (no email)
 """
 
 from __future__ import annotations
