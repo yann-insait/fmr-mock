@@ -33,13 +33,13 @@ info:
 
     | `012345` | 025, 418 | Two cards: customer picks |
 
-    | `054321` | 309 | ForgotUsername → **427** (no email) |
+    | `054321` | 309 | One card (Noa) |
 
     | `067890` | 552 (inactive), 860 | 552 → **436** |
 
     | `098765` | 144 | Tik = Y (managed account) |
 
-    | any other | – | **404** (HTTP 401), 3 attempts then **423** |
+    | any other | – | **404** (HTTP 401), 2 attempts then **423** |
 
 
     ### Bank details (instead of `Account`)
@@ -52,7 +52,7 @@ info:
 
     | `010` / `800` / `554433` | 012345 | Two cards (025, 418) |
 
-    | `020` / `456` / `98765` | 054321 | No email (ForgotUsername → 427) |
+    | `020` / `456` / `98765` | 054321 | One card (309) |
 
     | `011` / `042` / `777888` | 067890 | 552 inactive, 860 |
 

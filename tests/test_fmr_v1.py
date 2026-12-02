@@ -102,12 +102,12 @@ def test_forgot_username_secure_message():
     assert main.OUTBOX[-1]["type"] == "secure_message"
 
 
-def test_forgot_username_no_email_427():
+def test_forgot_username_never_427():
     t = login()
     verify(t, Account="054321")
     r = c.post(f"{V1}/ForgotUsername", json=auth(t, SubCard="309"))
-    assert r.status_code == 200 and r.json()["Status"] == 427
-    assert r.json()["Username"] is None
+    assert r.status_code == 200 and r.json()["Status"] == 209
+    assert r.json()["Username"] == "noa.mizrahi"
 
 
 def test_session_expired_408():

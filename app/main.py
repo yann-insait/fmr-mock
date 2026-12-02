@@ -4,7 +4,7 @@ FMR endpoints follow FMR's Swagger v1 (/api/ExternalProvider/*, see app/fmr_v1.p
     POST ValidateExToken      ExSessionID + mjwtToken                -> RequestID, rjwtToken
     POST AccountVerification  RequestID + rjwtToken + Account | bank -> array with cards, Email, Tik, name
     POST ResetPassword        RequestID + rjwtToken + SubCard        -> 210 (deep link) | 436 (card inactive)
-    POST ForgotUsername       RequestID + rjwtToken + SubCard        -> 209 (secure message, + Username) | 427 (no email)
+    POST ForgotUsername       RequestID + rjwtToken + SubCard        -> 209 (secure message, + Username)
 """
 
 from __future__ import annotations
@@ -99,17 +99,17 @@ shaped like FMR's Swagger v1 (`/api/ExternalProvider/*`).
 |---|---|---|
 | `001234` | 771 | Happy path (one card) |
 | `012345` | 025, 418 | Two cards: customer picks |
-| `054321` | 309 | ForgotUsername → **427** (no email) |
+| `054321` | 309 | One card (Noa) |
 | `067890` | 552 (inactive), 860 | 552 → **436** |
 | `098765` | 144 | Tik = Y (managed account) |
-| any other | – | **404** (HTTP 401), 3 attempts then **423** |
+| any other | – | **404** (HTTP 401), 2 attempts then **423** |
 
 ### Bank details (instead of `Account`)
 | Bank / Branch / BankAccount | Trade account | Result |
 |---|---|---|
 | `012` / `600` / `123456` | 001234 | One card (771) |
 | `010` / `800` / `554433` | 012345 | Two cards (025, 418) |
-| `020` / `456` / `98765` | 054321 | No email (ForgotUsername → 427) |
+| `020` / `456` / `98765` | 054321 | One card (309) |
 | `011` / `042` / `777888` | 067890 | 552 inactive, 860 |
 | `031` / `123` / `112233` | 054321 **and** 067890 | **418** (joint bank account) |
 | any other full set | – | **404**, 2 attempts then **423** |

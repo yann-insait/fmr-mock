@@ -56,10 +56,10 @@
     },
     {
       "account": "054321",
-      "scenario": "No email on account: RecoverUserID returns 427",
+      "scenario": "One card (309); also on the joint bank account 031/123/112233",
       "first_name": "Noa",
       "last_name": "Mizrahi",
-      "email": "N",
+      "email": "Y",
       "tik": "N",
       "cards": [
         {

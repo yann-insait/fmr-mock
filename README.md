@@ -67,7 +67,6 @@ HTTP status (from the Swagger): `ValidateExToken` returns the Status as the HTTP
 | 408 | Session expired (HTTP 401) |
 | 418 | Bank details belong to more than one trade account |
 | 423 | Too many wrong attempts (`MAX_VERIFY_ATTEMPTS` / `MAX_BANK_ATTEMPTS`) |
-| 427 | ForgotUsername on an account with no email |
 | 433 | ResetPassword / ForgotUsername before a successful AccountVerification |
 | 434 | Only 1–2 of the 3 bank fields sent |
 | 435 | `Account` and bank fields sent together |
@@ -85,7 +84,7 @@ HTTP status (from the Swagger): `ValidateExToken` returns the Status as the HTTP
 |---|---|---|
 | `012` / `600` / `123456` | 001234 | One card (771) |
 | `010` / `800` / `554433` | 012345 | Two cards (025, 418) |
-| `020` / `456` / `98765` | 054321 | No email (ForgotUsername → 427) |
+| `020` / `456` / `98765` | 054321 | One card (309) |
 | `011` / `042` / `777888` | 067890 | 552 inactive, 860 |
 | `012` / `600` / `999000` | 098765 | Tik = Y |
 | `031` / `123` / `112233` | 054321 **and** 067890 | **418** (joint account) |
@@ -96,7 +95,7 @@ HTTP status (from the Swagger): `ValidateExToken` returns the Status as the HTTP
 |---|---|---|---|---|
 | `001234` | 771 | Y | N | One card — happy path for both actions |
 | `012345` | 025, 418 | Y | N | Two cards — customer picks |
-| `054321` | 309 | **N** | N | ForgotUsername → 427 |
+| `054321` | 309 | Y | N | One card (Noa) |
 | `067890` | 552 (**inactive**), 860 | Y | N | Pick 552 → 436 |
 | `098765` | 144 | Y | **Y** | IRA / managed account |
 | any other 6 digits | — | — | — | 404, uses an attempt |

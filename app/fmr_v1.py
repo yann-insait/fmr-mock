@@ -11,7 +11,7 @@ Contract details, all taken from the Swagger:
     - no Error / Message / AttemptsLeft fields (not in the Swagger)
 
 FMR has not listed the business Status values for these endpoints. The ones used here are the
-older mock's (spec V10.1) codes: 404 not found, 408 session expired, 418, 423, 433, 434, 435, 436, 209, 210, 427.
+older mock's (spec V10.1) codes: 404 not found, 408 session expired, 418, 423, 433, 434, 435, 436, 209, 210.
 """
 
 from __future__ import annotations
@@ -229,11 +229,9 @@ async def forgot_username(request: Request) -> Response:
     with core._lock:
         s, acc, card, status = _card_check(body)
         username = None
-        if status == 0 and acc["email"] != "Y":
-            status = 427
-        elif status == 0:
+        if status == 0:   # no "no email" case any more: the username itself is returned (mock-only field)
             status = 209
-            username = acc.get("username")   # mock-only: the real username, so the agent can say it
+            username = acc.get("username")
             core.OUTBOX.append({"type": "secure_message", "account": acc["account"], "card": card["last3"],
                                 "request_id": body.RequestID,
                                 "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
