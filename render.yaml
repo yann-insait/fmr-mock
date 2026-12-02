@@ -10,6 +10,6 @@ services:
       - key: FMR_STATUS_IN_HTTP
         value: "true"
       - key: MAX_VERIFY_ATTEMPTS
-        value: "3"
+        value: "2"
       - key: MAX_BANK_ATTEMPTS
         value: "2"

@@ -26,7 +26,7 @@ from fastapi.security import APIKeyHeader
 def _env_bool(name: str, default: bool) -> bool:
     return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
 
-MAX_VERIFY_ATTEMPTS = int(os.getenv("MAX_VERIFY_ATTEMPTS", "3"))
+MAX_VERIFY_ATTEMPTS = int(os.getenv("MAX_VERIFY_ATTEMPTS", "2"))
 # Spec: BankAttempts = 2 failed bank-details identifications per RequestID (separate from the account counter).
 MAX_BANK_ATTEMPTS = int(os.getenv("MAX_BANK_ATTEMPTS", "2"))
 # True: HTTP status == FMR status (210, 436, ...). False: always HTTP 200, status only in the body.

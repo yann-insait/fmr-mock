@@ -37,7 +37,7 @@ The repo includes `render.yaml`, so Render sets everything up from it.
 | Env var | Default | Purpose |
 |---|---|---|
 | `MOCK_API_KEY` | *(empty)* | If set, every request (except `/health`) needs header `X-API-Key`. Set it when deployed publicly. |
-| `MAX_VERIFY_ATTEMPTS` | `3` | Wrong account numbers allowed per RequestID before `423`. |
+| `MAX_VERIFY_ATTEMPTS` | `2` | Wrong account numbers allowed per RequestID before `423`. |
 | `MAX_BANK_ATTEMPTS` | `2` | Wrong bank details allowed per RequestID before `423` (spec `BankAttempts`). |
 | `ACCOUNTS_FILE` | `app/data/accounts.json` | Mock accounts. |
 | `PORT` | `8080` | Docker only. |
